@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HabitGrid — Habit Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+  <!-- ====================== HEADER ====================== -->
+  <header class="app-header">
+    <div class="container">
+      <h1 class="brand">
+        <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+        HabitGrid
+      </h1>
+
+      <!-- JS: fill with today's date, e.g. new Date().toLocaleDateString() -->
+      <time class="today-date" id="today-date" datetime="2026-12-07">
+        Loading...
+      </time>
+
+      <!-- JS: toggle data-theme on <html> and persist the preference -->
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle dark mode" aria-pressed="false">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="container" id="app">
+    <section class="page-intro" aria-labelledby="intro-title">
+      <h2 id="intro-title">Keep the chain going.</h2>
+      <p>Small check-ins, every day. Here&rsquo;s how your last 12 weeks look.</p>
+    </section>
+
+    <!-- ====================== STATS ====================== -->
+    <!-- JS: update each .stat-value from your habit data -->
+    <section aria-label="Statistics">
+      <ul class="stats-grid" id="stats">
+        <li class="card stat-card is-highlight" id="stat-current-streak">
+          <span class="stat-label">Current streak</span>
+          <span class="stat-value" data-stat="current-streak">7<span class="stat-unit">days</span></span>
+        </li>
+        <li class="card stat-card" id="stat-best-streak">
+          <span class="stat-label">Best streak</span>
+          <span class="stat-value" data-stat="best-streak">21<span class="stat-unit">days</span></span>
+        </li>
+        <li class="card stat-card" id="stat-completion-rate">
+          <span class="stat-label">This month</span>
+          <span class="stat-value" data-stat="completion-rate">78<span class="stat-unit">%</span></span>
+        </li>
+        <li class="card stat-card" id="stat-total-checkins">
+          <span class="stat-label">Total check-ins</span>
+          <span class="stat-value" data-stat="total-checkins">142</span>
+        </li>
+      </ul>
+    </section>
+
+    <div class="content-grid">
+      <!-- ====================== TODAY'S HABITS ====================== -->
+      <section class="card panel habits-panel" id="habits-panel" aria-labelledby="habits-title">
+        <div class="card-header">
+          <h2 class="card-title" id="habits-title">Today&rsquo;s habits</h2>
+          <!-- JS: update completed / total count -->
+          <span class="card-meta" id="habits-progress-text">3 of 5 done</span>
+        </div>
+
+        <div class="progress-track" role="progressbar" aria-label="Habits completed today" aria-valuemin="0" aria-valuemax="5" aria-valuenow="3">
+          <div class="progress-fill" id="habits-progress-fill"></div>
+        </div>
+
+        <!-- JS: render habits here. Template for one item:
+             <li class="habit-item" data-habit-id="...">
+               <label class="habit-label">
+                 <input type="checkbox" class="habit-checkbox"> <span class="habit-name">...</span>
+               </label>
+               <span class="streak-badge">...</span>
+               <button class="delete-btn" type="button" aria-label="Delete ...">...</button>
+             </li>
+             Listen for "change" on .habit-checkbox and "click" on .delete-btn (event delegation on #habit-list). -->
+        <ul class="habit-list" id="habit-list">
+          <li class="habit-item" data-habit-id="gym">
+            <label class="habit-label">
+              <input type="checkbox" class="habit-checkbox" checked />
+              <span class="habit-name">Gym</span>
+            </label>
+            <span class="streak-badge"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c1 3.5-1.5 5.5-1.5 8a2.5 2.5 0 0 0 5 0c0-.7-.2-1.3-.4-1.9C17.4 9.6 19 12 19 14.5A7 7 0 0 1 5 14.5C5 9.5 10 7 12 2z"/></svg>12</span>
+            <button class="delete-btn" type="button" aria-label="Delete Gym">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v6M14 11v6"/></svg>
+            </button>
+          </li>
+          <li class="habit-item" data-habit-id="reading">
+            <label class="habit-label">
+              <input type="checkbox" class="habit-checkbox" checked />
+              <span class="habit-name">Reading</span>
+            </label>
+            <span class="streak-badge"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c1 3.5-1.5 5.5-1.5 8a2.5 2.5 0 0 0 5 0c0-.7-.2-1.3-.4-1.9C17.4 9.6 19 12 19 14.5A7 7 0 0 1 5 14.5C5 9.5 10 7 12 2z"/></svg>7</span>
+            <button class="delete-btn" type="button" aria-label="Delete Reading">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v6M14 11v6"/></svg>
+            </button>
+          </li>
+          <li class="habit-item" data-habit-id="coding">
+            <label class="habit-label">
+              <input type="checkbox" class="habit-checkbox" checked />
+              <span class="habit-name">Coding</span>
+            </label>
+            <span class="streak-badge"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c1 3.5-1.5 5.5-1.5 8a2.5 2.5 0 0 0 5 0c0-.7-.2-1.3-.4-1.9C17.4 9.6 19 12 19 14.5A7 7 0 0 1 5 14.5C5 9.5 10 7 12 2z"/></svg>21</span>
+            <button class="delete-btn" type="button" aria-label="Delete Coding">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v6M14 11v6"/></svg>
+            </button>
+          </li>
+          <li class="habit-item" data-habit-id="water">
+            <label class="habit-label">
+              <input type="checkbox" class="habit-checkbox" />
+              <span class="habit-name">Water</span>
+            </label>
+            <span class="streak-badge"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c1 3.5-1.5 5.5-1.5 8a2.5 2.5 0 0 0 5 0c0-.7-.2-1.3-.4-1.9C17.4 9.6 19 12 19 14.5A7 7 0 0 1 5 14.5C5 9.5 10 7 12 2z"/></svg>4</span>
+            <button class="delete-btn" type="button" aria-label="Delete Water">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v6M14 11v6"/></svg>
+            </button>
+          </li>
+          <li class="habit-item" data-habit-id="sleep">
+            <label class="habit-label">
+              <input type="checkbox" class="habit-checkbox" />
+              <span class="habit-name">Sleep</span>
+            </label>
+            <span class="streak-badge is-zero"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c1 3.5-1.5 5.5-1.5 8a2.5 2.5 0 0 0 5 0c0-.7-.2-1.3-.4-1.9C17.4 9.6 19 12 19 14.5A7 7 0 0 1 5 14.5C5 9.5 10 7 12 2z"/></svg>0</span>
+            <button class="delete-btn" type="button" aria-label="Delete Sleep">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v6M14 11v6"/></svg>
+            </button>
+          </li>
+        </ul>
+
+        <!-- JS: handle "submit" on #add-habit-form (call e.preventDefault()), read #new-habit-input, append a new .habit-item -->
+        <form class="add-habit-form" id="add-habit-form" autocomplete="off">
+          <label for="new-habit-input" class="sr-only">New habit name</label>
+          <input class="add-habit-input" id="new-habit-input" name="habit" type="text" placeholder="Add a new habit…" maxlength="40" />
+          <button class="add-habit-btn" id="add-habit-btn" type="submit">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+            Add
+          </button>
+        </form>
+      </section>
+
+      <!-- ====================== HEATMAP ====================== -->
+      <section class="card panel heatmap-panel" id="heatmap-panel" aria-labelledby="heatmap-title">
+        <div class="card-header">
+          <h2 class="card-title" id="heatmap-title">Activity</h2>
+          <span class="card-meta" id="heatmap-summary">Last 12 weeks</span>
+        </div>
+
+        <div class="heatmap-scroll">
+          <div class="heatmap" id="heatmap">
+            <!-- JS: generate month labels; set grid-column to the week index where each month starts -->
+            <div class="heatmap-months" id="heatmap-months" aria-hidden="true">
+              <span class="heatmap-month" style="grid-column: 1">Sep</span>
+              <span class="heatmap-month" style="grid-column: 3">Oct</span>
+              <span class="heatmap-month" style="grid-column: 7">Nov</span>
+              <span class="heatmap-month" style="grid-column: 12">Dec</span>
+            </div>
+
+            <div class="heatmap-body">
+              <ul class="heatmap-days" aria-hidden="true">
+                <li></li><li>Mon</li><li></li><li>Wed</li><li></li><li>Fri</li><li></li>
+              </ul>
+
+              <!-- JS: render 84 cells (12 weeks × 7 days, Sun→Sat per column).
+                   Each cell: class "heatmap-cell level-{0-4}", data-date="YYYY-MM-DD", data-level, data-tooltip.
+                   Level = number of habits completed that day mapped to 0–4. -->
+              <ol class="heatmap-grid" id="heatmap-grid" aria-label="Daily habit activity for the last 12 weeks">
+                <li class="heatmap-cell level-1" data-date="2026-09-20" data-level="1" data-tooltip="1 check-in on Sun, Sep 20" tabindex="0" aria-label="1 check-in on Sun, Sep 20"></li>
+                <li class="heatmap-cell level-0" data-date="2026-09-21" data-level="0" data-tooltip="No check-ins on Mon, Sep 21" tabindex="0" aria-label="No check-ins on Mon, Sep 21"></li>
+                <li class="heatmap-cell level-2" data-date="2026-09-22" data-level="2" data-tooltip="2 check-ins on Tue, Sep 22" tabindex="0" aria-label="2 check-ins on Tue, Sep 22"></li>
+                <li class="heatmap-cell level-0" data-date="2026-09-23" data-level="0" data-tooltip="No check-ins on Wed, Sep 23" tabindex="0" aria-label="No check-ins on Wed, Sep 23"></li>
+                <li class="heatmap-cell level-2" data-date="2026-09-24" data-level="2" data-tooltip="2 check-ins on Thu, Sep 24" tabindex="0" aria-label="2 check-ins on Thu, Sep 24"></li>
+                <li class="heatmap-cell level-1" data-date="2026-09-25" data-level="1" data-tooltip="1 check-in on Fri, Sep 25" tabindex="0" aria-label="1 check-in on Fri, Sep 25"></li>
+                <li class="heatmap-cell level-0" data-date="2026-09-26" data-level="0" data-tooltip="No check-ins on Sat, Sep 26" tabindex="0" aria-label="No check-ins on Sat, Sep 26"></li>
+                <li class="heatmap-cell level-2" data-date="2026-09-27" data-level="2" data-tooltip="2 check-ins on Sun, Sep 27" tabindex="0" aria-label="2 check-ins on Sun, Sep 27"></li>
+                <li class="heatmap-cell level-0" data-date="2026-09-28" data-level="0" data-tooltip="No check-ins on Mon, Sep 28" tabindex="0" aria-label="No check-ins on Mon, Sep 28"></li>
+                <li class="heatmap-cell level-2" data-date="2026-09-29" data-level="2" data-tooltip="2 check-ins on Tue, Sep 29" tabindex="0" aria-label="2 check-ins on Tue, Sep 29"></li>
+                <li class="heatmap-cell level-0" data-date="2026-09-30" data-level="0" data-tooltip="No check-ins on Wed, Sep 30" tabindex="0" aria-label="No check-ins on Wed, Sep 30"></li>
+                <li class="heatmap-cell level-0" data-date="2026-10-01" data-level="0" data-tooltip="No check-ins on Thu, Oct 1" tabindex="0" aria-label="No check-ins on Thu, Oct 1"></li>
+                <li class="heatmap-cell level-2" data-date="2026-10-02" data-level="2" data-tooltip="2 check-ins on Fri, Oct 2" tabindex="0" aria-label="2 check-ins on Fri, Oct 2"></li>
+                <li class="heatmap-cell level-3" data-date="2026-10-03" data-level="3" data-tooltip="3 check-ins on Sat, Oct 3" tabindex="0" aria-label="3 check-ins on Sat, Oct 3"></li>
+                <li class="heatmap-cell level-0" data-date="2026-10-04" data-level="0" data-tooltip="No check-ins on Sun, Oct 4" tabindex="0" aria-label="No check-ins on Sun, Oct 4"></li>
+                <li class="heatmap-cell level-1" data-date="2026-10-05" data-level="1" data-tooltip="1 check-in on Mon, Oct 5" tabindex="0" aria-label="1 check-in on Mon, Oct 5"></li>
+                <li class="heatmap-cell level-2" data-date="2026-10-06" data-level="2" data-tooltip="2 check-ins on Tue, Oct 6" tabindex="0" aria-label="2 check-ins on Tue, Oct 6"></li>
+                <li class="heatmap-cell level-4" data-date="2026-10-07" data-level="4" data-tooltip="5 check-ins on Wed, Oct 7" tabindex="0" aria-label="5 check-ins on Wed, Oct 7"></li>
+                <li class="heatmap-cell level-2" data-date="2026-10-08" data-level="2" data-tooltip="2 check-ins on Thu, Oct 8" tabindex="0" aria-label="2 check-ins on Thu, Oct 8"></li>
+                <li class="heatmap-cell level-1" data-date="2026-10-09" data-level="1" data-tooltip="1 check-in on Fri, Oct 9" tabindex="0" aria-label="1 check-in on Fri, Oct 9"></li>
+                <li class="heatmap-cell level-4" data-date="2026-10-10" data-level="4" data-tooltip="5 check-ins on Sat, Oct 10" tabindex="0" aria-label="5 check-ins on Sat, Oct 10"></li>
+                <li class="heatmap-cell level-0" data-date="2026-10-11" data-level="0" data-tooltip="No check-ins on Sun, Oct 11" tabindex="0" aria-label="No check-ins on Sun, Oct 11"></li>
+                <li class="heatmap-cell level-4" data-date="2026-10-12" data-level="4" data-tooltip="5 check-ins on Mon, Oct 12" tabindex="0" aria-label="5 check-ins on Mon, Oct 12"></li>
+                <li class="heatmap-cell level-1" data-date="2026-10-13" data-level="1" data-tooltip="1 check-in on Tue, Oct 13" tabindex="0" aria-label="1 check-in on Tue, Oct 13"></li>
+                <li class="heatmap-cell level-0" data-date="2026-10-14" data-level="0" data-tooltip="No check-ins on Wed, Oct 14" tabindex="0" aria-label="No check-ins on Wed, Oct 14"></li>
+                <li class="heatmap-cell level-0" data-date="2026-10-15" data-level="0" data-tooltip="No check-ins on Thu, Oct 15" tabindex="0" aria-label="No check-ins on Thu, Oct 15"></li>
+                <li class="heatmap-cell level-1" data-date="2026-10-16" data-level="1" data-tooltip="1 check-in on Fri, Oct 16" tabindex="0" aria-label="1 check-in on Fri, Oct 16"></li>
+                <li class="heatmap-cell level-3" data-date="2026-10-17" data-level="3" data-tooltip="3 check-ins on Sat, Oct 17" tabindex="0" aria-label="3 check-ins on Sat, Oct 17"></li>
+                <li class="heatmap-cell level-1" data-date="2026-10-18" data-level="1" data-tooltip="1 check-in on Sun, Oct 18" tabindex="0" aria-label="1 check-in on Sun, Oct 18"></li>
+                <li class="heatmap-cell level-2" data-date="2026-10-19" data-level="2" data-tooltip="2 check-ins on Mon, Oct 19" tabindex="0" aria-label="2 check-ins on Mon, Oct 19"></li>
+                <li class="heatmap-cell level-2" data-date="2026-10-20" data-level="2" data-tooltip="2 check-ins on Tue, Oct 20" tabindex="0" aria-label="2 check-ins on Tue, Oct 20"></li>
+                <li class="heatmap-cell level-1" data-date="2026-10-21" data-level="1" data-tooltip="1 check-in on Wed, Oct 21" tabindex="0" aria-label="1 check-in on Wed, Oct 21"></li>
+                <li class="heatmap-cell level-2" data-date="2026-10-22" data-level="2" data-tooltip="2 check-ins on Thu, Oct 22" tabindex="0" aria-label="2 check-ins on Thu, Oct 22"></li>
+                <li class="heatmap-cell level-0" data-date="2026-10-23" data-level="0" data-tooltip="No check-ins on Fri, Oct 23" tabindex="0" aria-label="No check-ins on Fri, Oct 23"></li>
+                <li class="heatmap-cell level-0" data-date="2026-10-24" data-level="0" data-tooltip="No check-ins on Sat, Oct 24" tabindex="0" aria-label="No check-ins on Sat, Oct 24"></li>
+                <li class="heatmap-cell level-1" data-date="2026-10-25" data-level="1" data-tooltip="1 check-in on Sun, Oct 25" tabindex="0" aria-label="1 check-in on Sun, Oct 25"></li>
+                <li class="heatmap-cell level-3" data-date="2026-10-26" data-level="3" data-tooltip="3 check-ins on Mon, Oct 26" tabindex="0" aria-label="3 check-ins on Mon, Oct 26"></li>
+                <li class="heatmap-cell level-2" data-date="2026-10-27" data-level="2" data-tooltip="2 check-ins on Tue, Oct 27" tabindex="0" aria-label="2 check-ins on Tue, Oct 27"></li>
+                <li class="heatmap-cell level-1" data-date="2026-10-28" data-level="1" data-tooltip="1 check-in on Wed, Oct 28" tabindex="0" aria-label="1 check-in on Wed, Oct 28"></li>
+                <li class="heatmap-cell level-2" data-date="2026-10-29" data-level="2" data-tooltip="2 check-ins on Thu, Oct 29" tabindex="0" aria-label="2 check-ins on Thu, Oct 29"></li>
+                <li class="heatmap-cell level-2" data-date="2026-10-30" data-level="2" data-tooltip="2 check-ins on Fri, Oct 30" tabindex="0" aria-label="2 check-ins on Fri, Oct 30"></li>
+                <li class="heatmap-cell level-1" data-date="2026-10-31" data-level="1" data-tooltip="1 check-in on Sat, Oct 31" tabindex="0" aria-label="1 check-in on Sat, Oct 31"></li>
+                <li class="heatmap-cell level-3" data-date="2026-11-01" data-level="3" data-tooltip="3 check-ins on Sun, Nov 1" tabindex="0" aria-label="3 check-ins on Sun, Nov 1"></li>
+                <li class="heatmap-cell level-3" data-date="2026-11-02" data-level="3" data-tooltip="3 check-ins on Mon, Nov 2" tabindex="0" aria-label="3 check-ins on Mon, Nov 2"></li>
+                <li class="heatmap-cell level-1" data-date="2026-11-03" data-level="1" data-tooltip="1 check-in on Tue, Nov 3" tabindex="0" aria-label="1 check-in on Tue, Nov 3"></li>
+                <li class="heatmap-cell level-2" data-date="2026-11-04" data-level="2" data-tooltip="2 check-ins on Wed, Nov 4" tabindex="0" aria-label="2 check-ins on Wed, Nov 4"></li>
+                <li class="heatmap-cell level-2" data-date="2026-11-05" data-level="2" data-tooltip="2 check-ins on Thu, Nov 5" tabindex="0" aria-label="2 check-ins on Thu, Nov 5"></li>
+                <li class="heatmap-cell level-4" data-date="2026-11-06" data-level="4" data-tooltip="5 check-ins on Fri, Nov 6" tabindex="0" aria-label="5 check-ins on Fri, Nov 6"></li>
+                <li class="heatmap-cell level-3" data-date="2026-11-07" data-level="3" data-tooltip="3 check-ins on Sat, Nov 7" tabindex="0" aria-label="3 check-ins on Sat, Nov 7"></li>
+                <li class="heatmap-cell level-1" data-date="2026-11-08" data-level="1" data-tooltip="1 check-in on Sun, Nov 8" tabindex="0" aria-label="1 check-in on Sun, Nov 8"></li>
+                <li class="heatmap-cell level-4" data-date="2026-11-09" data-level="4" data-tooltip="5 check-ins on Mon, Nov 9" tabindex="0" aria-label="5 check-ins on Mon, Nov 9"></li>
+                <li class="heatmap-cell level-0" data-date="2026-11-10" data-level="0" data-tooltip="No check-ins on Tue, Nov 10" tabindex="0" aria-label="No check-ins on Tue, Nov 10"></li>
+                <li class="heatmap-cell level-2" data-date="2026-11-11" data-level="2" data-tooltip="2 check-ins on Wed, Nov 11" tabindex="0" aria-label="2 check-ins on Wed, Nov 11"></li>
+                <li class="heatmap-cell level-3" data-date="2026-11-12" data-level="3" data-tooltip="3 check-ins on Thu, Nov 12" tabindex="0" aria-label="3 check-ins on Thu, Nov 12"></li>
+                <li class="heatmap-cell level-0" data-date="2026-11-13" data-level="0" data-tooltip="No check-ins on Fri, Nov 13" tabindex="0" aria-label="No check-ins on Fri, Nov 13"></li>
+                <li class="heatmap-cell level-2" data-date="2026-11-14" data-level="2" data-tooltip="2 check-ins on Sat, Nov 14" tabindex="0" aria-label="2 check-ins on Sat, Nov 14"></li>
+                <li class="heatmap-cell level-0" data-date="2026-11-15" data-level="0" data-tooltip="No check-ins on Sun, Nov 15" tabindex="0" aria-label="No check-ins on Sun, Nov 15"></li>
+                <li class="heatmap-cell level-3" data-date="2026-11-16" data-level="3" data-tooltip="3 check-ins on Mon, Nov 16" tabindex="0" aria-label="3 check-ins on Mon, Nov 16"></li>
+                <li class="heatmap-cell level-3" data-date="2026-11-17" data-level="3" data-tooltip="3 check-ins on Tue, Nov 17" tabindex="0" aria-label="3 check-ins on Tue, Nov 17"></li>
+                <li class="heatmap-cell level-2" data-date="2026-11-18" data-level="2" data-tooltip="2 check-ins on Wed, Nov 18" tabindex="0" aria-label="2 check-ins on Wed, Nov 18"></li>
+                <li class="heatmap-cell level-4" data-date="2026-11-19" data-level="4" data-tooltip="5 check-ins on Thu, Nov 19" tabindex="0" aria-label="5 check-ins on Thu, Nov 19"></li>
+                <li class="heatmap-cell level-1" data-date="2026-11-20" data-level="1" data-tooltip="1 check-in on Fri, Nov 20" tabindex="0" aria-label="1 check-in on Fri, Nov 20"></li>
+                <li class="heatmap-cell level-3" data-date="2026-11-21" data-level="3" data-tooltip="3 check-ins on Sat, Nov 21" tabindex="0" aria-label="3 check-ins on Sat, Nov 21"></li>
+                <li class="heatmap-cell level-2" data-date="2026-11-22" data-level="2" data-tooltip="2 check-ins on Sun, Nov 22" tabindex="0" aria-label="2 check-ins on Sun, Nov 22"></li>
+                <li class="heatmap-cell level-2" data-date="2026-11-23" data-level="2" data-tooltip="2 check-ins on Mon, Nov 23" tabindex="0" aria-label="2 check-ins on Mon, Nov 23"></li>
+                <li class="heatmap-cell level-2" data-date="2026-11-24" data-level="2" data-tooltip="2 check-ins on Tue, Nov 24" tabindex="0" aria-label="2 check-ins on Tue, Nov 24"></li>
+                <li class="heatmap-cell level-4" data-date="2026-11-25" data-level="4" data-tooltip="5 check-ins on Wed, Nov 25" tabindex="0" aria-label="5 check-ins on Wed, Nov 25"></li>
+                <li class="heatmap-cell level-4" data-date="2026-11-26" data-level="4" data-tooltip="5 check-ins on Thu, Nov 26" tabindex="0" aria-label="5 check-ins on Thu, Nov 26"></li>
+                <li class="heatmap-cell level-2" data-date="2026-11-27" data-level="2" data-tooltip="2 check-ins on Fri, Nov 27" tabindex="0" aria-label="2 check-ins on Fri, Nov 27"></li>
+                <li class="heatmap-cell level-2" data-date="2026-11-28" data-level="2" data-tooltip="2 check-ins on Sat, Nov 28" tabindex="0" aria-label="2 check-ins on Sat, Nov 28"></li>
+                <li class="heatmap-cell level-0" data-date="2026-11-29" data-level="0" data-tooltip="No check-ins on Sun, Nov 29" tabindex="0" aria-label="No check-ins on Sun, Nov 29"></li>
+                <li class="heatmap-cell level-3" data-date="2026-11-30" data-level="3" data-tooltip="3 check-ins on Mon, Nov 30" tabindex="0" aria-label="3 check-ins on Mon, Nov 30"></li>
+                <li class="heatmap-cell level-2" data-date="2026-12-01" data-level="2" data-tooltip="2 check-ins on Tue, Dec 1" tabindex="0" aria-label="2 check-ins on Tue, Dec 1"></li>
+                <li class="heatmap-cell level-4" data-date="2026-12-02" data-level="4" data-tooltip="5 check-ins on Wed, Dec 2" tabindex="0" aria-label="5 check-ins on Wed, Dec 2"></li>
+                <li class="heatmap-cell level-3" data-date="2026-12-03" data-level="3" data-tooltip="3 check-ins on Thu, Dec 3" tabindex="0" aria-label="3 check-ins on Thu, Dec 3"></li>
+                <li class="heatmap-cell level-1" data-date="2026-12-04" data-level="1" data-tooltip="1 check-in on Fri, Dec 4" tabindex="0" aria-label="1 check-in on Fri, Dec 4"></li>
+                <li class="heatmap-cell level-1" data-date="2026-12-05" data-level="1" data-tooltip="1 check-in on Sat, Dec 5" tabindex="0" aria-label="1 check-in on Sat, Dec 5"></li>
+                <li class="heatmap-cell level-3" data-date="2026-12-06" data-level="3" data-tooltip="3 check-ins on Sun, Dec 6" tabindex="0" aria-label="3 check-ins on Sun, Dec 6"></li>
+                <li class="heatmap-cell level-0 is-today" data-date="2026-12-07" data-level="0" data-tooltip="No check-ins on Mon, Dec 7" tabindex="0" aria-label="No check-ins on Mon, Dec 7"></li>
+                <li class="heatmap-cell is-future" data-date="2026-12-08" data-level="0" aria-hidden="true"></li>
+                <li class="heatmap-cell is-future" data-date="2026-12-09" data-level="0" aria-hidden="true"></li>
+                <li class="heatmap-cell is-future" data-date="2026-12-10" data-level="0" aria-hidden="true"></li>
+                <li class="heatmap-cell is-future" data-date="2026-12-11" data-level="0" aria-hidden="true"></li>
+                <li class="heatmap-cell is-future" data-date="2026-12-12" data-level="0" aria-hidden="true"></li>
+              </ol>
+            </div>
+          </div>
+        </div>
+
+        <div class="heatmap-footer">
+          <span>Hover a square for details</span>
+          <ul class="legend" aria-label="Intensity legend, less to more">
+            <li>Less</li>
+            <li class="legend-swatch level-0"></li>
+            <li class="legend-swatch level-1"></li>
+            <li class="legend-swatch level-2"></li>
+            <li class="legend-swatch level-3"></li>
+            <li class="legend-swatch level-4"></li>
+            <li>More</li>
+          </ul>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- ====================== FOOTER ====================== -->
+  <footer class="app-footer">
+    <p>HabitGrid</p>
+  </footer>
+
+  <!-- JS PLUGS IN HERE: add <script src="app.js"></script> -->
+
+  <script src="script.js"></script>
+</body>
+</html>
