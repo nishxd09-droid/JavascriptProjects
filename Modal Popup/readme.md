@@ -14,5 +14,5 @@ A simple Modal Popup project built using HTML, CSS, and JavaScript.
 - JavaScript
 
 Live Demo
-[View Modal Popup](https://nishxd09-droid.github.io/JavascriptProjects/modal-popup/)
+[View Modal Popup](https://nishxd09-droid.github.io/JavascriptProjects/modal%20popup/)
 
