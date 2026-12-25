@@ -153,7 +153,7 @@ body {
 .swiper-slide-active { opacity: 1; }
 .swiper-slide-active p { visibility: visible; }
 
-/* fixes */
+
 .box3 { flex-direction: column; }
 img.image, img.image2 { object-fit: cover; }
 .image2 { flex: 1; min-width: 0; }
