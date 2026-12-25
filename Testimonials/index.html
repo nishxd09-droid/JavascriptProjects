@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Testimonial cards</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11.2.10/swiper-bundle.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <div class="container">
+    <section class="box">
+
+      <div class="card1">
+        <div class="para">
+          <p>
+            Lorem ipsum dolor sit amet consectetur, adipisicing elit. Quidem veniam libero sapiente culpa at adipisci,
+            dolor quas quis itaque eaque ex debitis ut vero ducimus laborum alias. Quis quibusdam libero dolorem animi.
+          </p>
+        </div>
+
+        <div class="content">
+          <div class="image">
+            <img src="https://i.pinimg.com/1200x/1c/85/2e/1c852ea928150dfcf54c5457dbca0a35.jpg" alt="">
+          </div>
+
+          <p class="Name">Artem Jones</p>
+          <p class="subheading">Junior Frontend Developer</p>
+        </div>
+      </div>
+
+
+
+      <div class="card2">
+        <div class="para3">
+          <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Possimus, veniam dolores explicabo debitis
+            cupiditate ratione aut mollitia iste corporis eaque veritatis placeat, vitae cum aliquam!</p>
+        </div>
+
+        <div class="content">
+          <img class="image" src="https://i.pinimg.com/1200x/1c/85/2e/1c852ea928150dfcf54c5457dbca0a35.jpg" alt="">
+          <h2 class="Name">Artem Jones</h2>
+          <p class="subheading">Junior Frontend Developer</p>
+        </div>
+      </div>
+
+    </section>
+
+    <section class="box">
+      <img class="image2" src="https://i.pinimg.com/1200x/1c/85/2e/1c852ea928150dfcf54c5457dbca0a35.jpg" alt="">
+
+      <div class="para2">
+        <div class="stars">
+          <i class="fa-solid fa-star"></i>
+          <i class="fa-solid fa-star"></i>
+          <i class="fa-solid fa-star"></i>
+          <i class="fa-solid fa-star"></i>
+          <i class="fa-solid fa-star"></i>
+        </div>
+        <br>
+        <h1>Jackie Mackle</h1>
+        <p>Engineering Manager</p>
+        <br>
+        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Quaerat quod at consequatur voluptas, provident
+          minus,
+          molestias numquam natus quam dolores ad saepe? Possimus, asperiores a.</p>
+      </div>
+    </section>
+
+    <section class="box3">
+      <p>
+        Lorem ipsum dolor sit amet consectetur adipisicing elit. Odit voluptas delectus doloribus, nobis quo dolores
+        sapiente et libero perspiciatis placeat! Dolor incidunt amet non molestiae at maxime sequi iure laboriosam? Unde
+        architecto labore qui dolores, eius laudantium accusamus consectetur odit excepturi exercitationem nam sapiente
+        minima incidunt sed! Vitae, id harum.
+      </p>
+
+      <div class="swiper">
+        <div class="swiper-wrapper">
+          <div class="swiper-slide"><img src="https://i.pinimg.com/1200x/1c/85/2e/1c852ea928150dfcf54c5457dbca0a35.jpg"
+              alt="">
+            <p>Artem Jones</p>
+          </div>
+          <div class="swiper-slide"><img src="https://i.pinimg.com/1200x/1c/85/2e/1c852ea928150dfcf54c5457dbca0a35.jpg"
+              alt="">
+            <p>Jackie Mackle</p>
+          </div>
+          <div class="swiper-slide"><img src="https://i.pinimg.com/1200x/1c/85/2e/1c852ea928150dfcf54c5457dbca0a35.jpg"
+              alt="">
+            <p>Sam Lee</p>
+          </div>
+        </div>
+        <div class="swiper-button-prev"></div>
+        <div class="swiper-button-next"></div>
+      </div>
+    </section>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11.2.10/swiper-bundle.min.js"></script>
+  <script>
+    new Swiper(".swiper", {
+      slidesPerView: 3,
+      initialSlide: 1,
+      centeredSlides: true,
+      slideToClickedSlide: true,
+      navigation: {
+        nextEl: ".swiper-button-next",
+        prevEl: ".swiper-button-prev"
+      }
+    });
+  </script>
+
+</body>
+
+</html>
